@@ -19,7 +19,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          if [ ! -f icon-b64/READY ]; then echo "icon-b64/READY not present yet; waiting for all helper files"; exit 0; fi
+          echo "Retired: icon decoding for new wrappers is handled by materialize-wrapper-icons2.yml"; exit 0
           for d in daily-mass youth-sports dad-jokes; do
             mkdir -p "$d"
             for f in icon-b64/"$d"/*.png.b64; do
