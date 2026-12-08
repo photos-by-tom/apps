@@ -18,14 +18,6 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live Cran's Kitchen app. If the embedded app ever fails to load, the "Open in browser" link behind it opens the app directly.
 
-## Drop Board
-
-https://photos-by-tom.github.io/apps/drop-board/
-
-On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
-
-Drop Board is private (Only myself). Google sign-in can't run inside an embedded frame, so this page opens the Drop Board app directly (top-level redirect) and shows an "Open Drop Board" link. It may open in a Safari view rather than truly full-screen.
-
 ## Youth Sports
 
 https://photos-by-tom.github.io/apps/youth-sports/
@@ -50,13 +42,21 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live Sound Blast app, with the "Open in browser" link behind it as a fallback.
 
-## Life Atlas
+## Ratio Analysis
 
-https://photos-by-tom.github.io/apps/life-atlas/
+https://photos-by-tom.github.io/apps/ratio-analysis/
 
 On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
 
-Life Atlas is private (Only myself). Google sign-in can't run inside an embedded frame, so this page opens the Life Atlas app directly (top-level redirect) and shows an "Open Life Atlas" link. It may open in a Safari view rather than truly full-screen.
+The page is a full-screen wrapper around the live La Salle BUS 101 Ratio Analysis Explorer, with the "Open in browser" link behind it as a fallback.
+
+## Outcome Matrix
+
+https://photos-by-tom.github.io/apps/outcome-matrix/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Outcome Matrix (Probability Telemetry) app, with the "Open in browser" link behind it as a fallback.
 
 ## GitHub Pages
 
