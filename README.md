@@ -10,6 +10,14 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live Dad Jokes app. If a phone is signed into several Google accounts, the embedded app can hit a Google account-redirect 404. A private Safari tab, or staying signed into one Google account, avoids it. The app also works when opened signed out.
 
+## Cran's Kitchen
+
+https://philsphantom.github.io/apps/crans-kitchen/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Cran's Kitchen app. If the embedded app ever fails to load, the "Open in browser" link behind it opens the app directly.
+
 ## GitHub Pages
 
 This site is meant to be served from the `main` branch root. If the Pages URL is not live yet, enable Pages in the repo settings: source Deploy from a branch, branch `main`, folder `/ (root)`.
