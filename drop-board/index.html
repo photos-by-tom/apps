@@ -20,52 +20,43 @@
       color: #3D3A26;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .fallback {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
+    main {
+      min-height: 100%;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      gap: 16px;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
       text-align: center;
     }
-    .fallback img { width: 96px; height: 96px; border-radius: 22px; }
-    .fallback a {
-      border: 1px solid #E6DCBD;
+    main img { width: 120px; height: 120px; border-radius: 27px; }
+    h1 { font-size: 1.6rem; font-weight: 650; margin: 0; }
+    a.open {
+      border: 1px solid #D9D2C3;
       border-radius: 999px;
-      padding: 12px 22px;
+      padding: 14px 28px;
       background: #FFFCF3;
       color: #4F6B6B;
       font-weight: 600;
+      font-size: 1.05rem;
       text-decoration: none;
     }
-    iframe {
-      position: fixed;
-      z-index: 1;
-      top: env(safe-area-inset-top, 0px);
-      right: env(safe-area-inset-right, 0px);
-      bottom: env(safe-area-inset-bottom, 0px);
-      left: env(safe-area-inset-left, 0px);
-      width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-      height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-      border: 0;
-      /* Transparent so the fallback link behind shows if the app doesn't paint. */
-      background: transparent;
-    }
   </style>
+  <script>
+    // Sign-in-only app: open it top-level (Google sign-in refuses to be framed).
+    (function () {
+      var url = "https://script.google.com/macros/s/AKfycbyCL1e_YgAFrbv6-I6syhjRyXIOoopLjc4CWfn_Ob6Brts0ujWNaRhPIGXZubASIhleQA/exec";
+      try { window.location.replace(url); } catch (e) { window.location.href = url; }
+    })();
+  </script>
 </head>
 <body>
-  <div class="fallback">
-    <img src="icon-192.png" alt="">
-    <p>Loading Drop Board&hellip;</p>
-    <a href="https://script.google.com/macros/s/AKfycbyCL1e_YgAFrbv6-I6syhjRyXIOoopLjc4CWfn_Ob6Brts0ujWNaRhPIGXZubASIhleQA/exec" target="_blank" rel="noopener">Open in browser</a>
-  </div>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbyCL1e_YgAFrbv6-I6syhjRyXIOoopLjc4CWfn_Ob6Brts0ujWNaRhPIGXZubASIhleQA/exec"
-    allow="autoplay; fullscreen; clipboard-write"
-    title="Drop Board"></iframe>
+  <main>
+    <img src="icon-192.png" alt="Drop Board icon">
+    <h1>Drop Board</h1>
+    <a class="open" href="https://script.google.com/macros/s/AKfycbyCL1e_YgAFrbv6-I6syhjRyXIOoopLjc4CWfn_Ob6Brts0ujWNaRhPIGXZubASIhleQA/exec">Open Drop Board</a>
+  </main>
 </body>
 </html>

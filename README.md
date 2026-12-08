@@ -24,7 +24,7 @@ https://photos-by-tom.github.io/apps/drop-board/
 
 On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
 
-The page is a full-screen wrapper around the live Drop Board app, with the "Open in browser" link behind it as a fallback.
+Drop Board is private (Only myself). Google sign-in can't run inside an embedded frame, so this page opens the Drop Board app directly (top-level redirect) and shows an "Open Drop Board" link. It may open in a Safari view rather than truly full-screen.
 
 ## Youth Sports
 
@@ -41,6 +41,22 @@ https://photos-by-tom.github.io/apps/daily-mass/
 On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
 
 The page is a full-screen wrapper around the live Daily Mass app, with the "Open in browser" link behind it as a fallback.
+
+## Sound Blast
+
+https://photos-by-tom.github.io/apps/sound-blast/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Sound Blast app, with the "Open in browser" link behind it as a fallback.
+
+## Life Atlas
+
+https://photos-by-tom.github.io/apps/life-atlas/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+Life Atlas is private (Only myself). Google sign-in can't run inside an embedded frame, so this page opens the Life Atlas app directly (top-level redirect) and shows an "Open Life Atlas" link. It may open in a Safari view rather than truly full-screen.
 
 ## GitHub Pages
 
