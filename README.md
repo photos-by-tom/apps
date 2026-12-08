@@ -4,7 +4,7 @@ Home-screen wrappers for personal web apps. Each folder is a small static page y
 
 ## Dad Jokes
 
-https://philsphantom.github.io/apps/dad-jokes/
+https://photos-by-tom.github.io/apps/dad-jokes/
 
 On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
 
@@ -12,11 +12,35 @@ The page is a full-screen wrapper around the live Dad Jokes app. If a phone is s
 
 ## Cran's Kitchen
 
-https://philsphantom.github.io/apps/crans-kitchen/
+https://photos-by-tom.github.io/apps/crans-kitchen/
 
 On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
 
 The page is a full-screen wrapper around the live Cran's Kitchen app. If the embedded app ever fails to load, the "Open in browser" link behind it opens the app directly.
+
+## Drop Board
+
+https://photos-by-tom.github.io/apps/drop-board/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Drop Board app, with the "Open in browser" link behind it as a fallback.
+
+## Youth Sports
+
+https://photos-by-tom.github.io/apps/youth-sports/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Photos By Tom youth sports photo opportunities app, with the "Open in browser" link behind it as a fallback.
+
+## Daily Mass
+
+https://photos-by-tom.github.io/apps/daily-mass/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Daily Mass app, with the "Open in browser" link behind it as a fallback.
 
 ## GitHub Pages
 

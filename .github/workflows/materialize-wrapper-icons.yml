@@ -1,0 +1,30 @@
+name: Materialize wrapper icons
+on:
+  push:
+    branches: [main]
+    paths:
+      - "drop-board/*.png.b64"
+      - "youth-sports/*.png.b64"
+      - "daily-mass/*.png.b64"
+      - "dad-jokes/*.png.b64"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNG icons and remove helper files
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in drop-board/*.png.b64 youth-sports/*.png.b64 daily-mass/*.png.b64 dad-jokes/*.png.b64; do
+            base64 -d "$f" > "${f%.b64}"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drop-board/*.png youth-sports/*.png daily-mass/*.png dad-jokes/*.png
+          git rm -f drop-board/*.png.b64 youth-sports/*.png.b64 daily-mass/*.png.b64 dad-jokes/*.png.b64 .github/workflows/materialize-wrapper-icons.yml
+          git commit -m "Add decoded wrapper icons"
+          git push
