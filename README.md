@@ -50,6 +50,14 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live La Salle BUS 101 Ratio Analysis Explorer, with the "Open in browser" link behind it as a fallback.
 
+## ACC 478 Ratio Analysis
+
+https://photos-by-tom.github.io/apps/acc478-ratio-analysis/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live ACC 478 Ratio Analysis Explorer (the ACC 478 – Accounting Information Systems copy of the financial statement ratio analysis app), with the "Open in browser" link behind it as a fallback.
+
 ## Outcome Matrix
 
 https://photos-by-tom.github.io/apps/outcome-matrix/
