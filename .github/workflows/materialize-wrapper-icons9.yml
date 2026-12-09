@@ -1,0 +1,39 @@
+name: Materialize wrapper icons 9
+on:
+  push:
+    branches: [main]
+    paths:
+      - "icon-b64-9/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: materialize-wrapper-icons-9
+  cancel-in-progress: false
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNG icons and remove helper files
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          if [ ! -f icon-b64-9/READY ]; then echo "icon-b64-9/READY not present yet; waiting for all helper files"; exit 0; fi
+          for d in acc478-ratio-analysis; do
+            mkdir -p "$d"
+            for f in icon-b64-9/"$d"/*.png.b64; do
+              base64 -d "$f" > "$d/$(basename "${f%.b64}")"
+            done
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add acc478-ratio-analysis/*.png
+          git rm -r -f icon-b64-9
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add decoded ACC 478 Ratio Analysis icons"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
