@@ -66,6 +66,14 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live Speed Savings Calculator (driving speed and time savings), with the "Open in browser" link behind it as a fallback.
 
+## Power of Saving
+
+https://photos-by-tom.github.io/apps/power-of-saving/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Power of Saving compound interest calculator (La Salle University), with the "Open in browser" link behind it as a fallback.
+
 ## Hub
 
 https://photos-by-tom.github.io/apps/hub/
