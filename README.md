@@ -74,6 +74,14 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live Power of Saving compound interest calculator (La Salle University), with the "Open in browser" link behind it as a fallback.
 
+## TVM Factor Calculator
+
+https://photos-by-tom.github.io/apps/tvm-factor/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live TVM Factor Calculator (time value of money discount factors), with the "Open in browser" link behind it as a fallback.
+
 ## Hub
 
 https://photos-by-tom.github.io/apps/hub/
