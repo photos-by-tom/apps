@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#FBF7EC"/>
+  <rect x="16" y="16" width="160" height="160" rx="34" fill="#FFFDF8" stroke="#E7DDC9" stroke-width="2.5"/>
+  <!-- intro arrow over the top -->
+  <path d="M64 70 C74 40 118 40 130 62" fill="none" stroke="#C9A84C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 56 L131 66 L136 52 Z" fill="#C9A84C" stroke="#C9A84C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- left person -->
+  <circle cx="62" cy="98" r="16" fill="#1B2A5E"/>
+  <path d="M37 154 C37 131 47 120 62 120 C77 120 87 131 87 154 Z" fill="#1B2A5E"/>
+  <!-- right person -->
+  <circle cx="130" cy="98" r="16" fill="#5C6A53"/>
+  <path d="M105 154 C105 131 115 120 130 120 C145 120 155 131 155 154 Z" fill="#5C6A53"/>
+</svg>
