@@ -66,6 +66,14 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live Speed Savings Calculator (driving speed and time savings), with the "Open in browser" link behind it as a fallback.
 
+## Hub
+
+https://photos-by-tom.github.io/apps/hub/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+A home-screen page that links to all of the apps above, plus Tom's teaching site and YouTube channels, research profiles, photography site and social accounts, and ALA and Accounting Coaches. Outside links open in a new tab. Items still waiting on a confirmed link show a quiet "Coming soon".
+
 ## GitHub Pages
 
 This site is meant to be served from the `main` branch root. If the Pages URL is not live yet, enable Pages in the repo settings: source Deploy from a branch, branch `main`, folder `/ (root)`.

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Tom's Hub">
+  <meta name="theme-color" content="#FBF7EC">
+  <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Tom Adams: Apps &amp; Creations</title>
+  <style>
+    :root {
+      --cream: #FBF7EC;
+      --card: #FFFDF7;
+      --navy: #1B2A5E;
+      --gold: #C9A84C;
+      --line: #EADFC8;
+      --muted: #5F6685;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--cream); color: var(--navy); }
+    body {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+    main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.1rem 3rem; }
+    header { text-align: center; margin-bottom: 1.75rem; }
+    header img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 2px 10px rgba(27,42,94,.10); }
+    h1 {
+      font-family: "Cormorant Infant", Georgia, serif;
+      font-weight: 700; font-size: 2.15rem; line-height: 1.1; margin: .8rem 0 .3rem; letter-spacing: .01em;
+    }
+    header p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .rule { width: 56px; height: 2px; background: var(--gold); margin: .9rem auto 0; border-radius: 2px; }
+    section {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 1.1rem 1rem 1rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 1px 6px rgba(27,42,94,.05);
+    }
+    h2 {
+      font-family: "Cormorant Infant", Georgia, serif;
+      font-weight: 700; font-size: 1.55rem; line-height: 1.15; margin: 0;
+    }
+    h2::after { content: ""; display: block; width: 34px; height: 2px; background: var(--gold); margin-top: .35rem; border-radius: 2px; }
+    .intro { margin: .55rem 0 .85rem; color: var(--muted); font-size: .84rem; }
+    .list { display: grid; gap: .55rem; }
+    .item, .app {
+      position: relative; display: block; text-decoration: none; color: var(--navy);
+      background: var(--cream); border: 1px solid var(--line); border-radius: 14px;
+      padding: .8rem 2.2rem .8rem .95rem;
+    }
+    .item:active, .app:active { background: #F3EBD3; }
+    .t { display: block; font-weight: 600; font-size: .95rem; }
+    .s { display: block; color: var(--muted); font-size: .8rem; margin-top: .1rem; }
+    .go { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1.15rem; font-weight: 600; }
+    .soon { border-style: dashed; background: transparent; opacity: .75; padding-right: .95rem; }
+    .soon .s { font-style: italic; }
+    .apps { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .app { padding: .85rem .6rem .8rem; text-align: center; }
+    .app img { display: block; width: 56px; height: 56px; border-radius: 13px; margin: 0 auto .5rem; border: 1px solid var(--line); background: var(--card); }
+    .app .t { font-size: .88rem; }
+    .app .s { font-size: .74rem; }
+    footer { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 1.6rem; }
+    @media (min-width: 420px) { .apps { gap: .7rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon-192.png" alt="">
+      <h1>Tom Adams</h1>
+      <p>Apps &amp; creations in one place</p>
+      <div class="rule"></div>
+    </header>
+
+    <section>
+      <h2>My apps</h2>
+      <p class="intro">Small tools I built. Tap one to open it.</p>
+      <div class="apps">
+      <a class="app" href="https://photos-by-tom.github.io/apps/dad-jokes/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/dad-jokes/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Dad Jokes</span><span class="s">A dad joke on demand.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/crans-kitchen/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/crans-kitchen/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Cran&#x27;s Kitchen</span><span class="s">The family recipe book.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/youth-sports/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/youth-sports/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Youth Sports</span><span class="s">Photo opportunities for youth sports.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/daily-mass/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/daily-mass/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Daily Mass</span><span class="s">Daily Mass video with the day&#x27;s readings.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/sound-blast/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/sound-blast/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Sound Blast</span><span class="s">A sound board with favorites.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/ratio-analysis/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/ratio-analysis/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Ratio Analysis</span><span class="s">La Salle BUS 101 financial ratio explorer.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/outcome-matrix/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/outcome-matrix/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Outcome Matrix</span><span class="s">Probability matrix for two outcomes.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/speed-savings/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/speed-savings/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Speed Savings</span><span class="s">Minutes saved by driving faster.</span></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Teaching</h2>
+      <p class="intro">Course materials, lectures and conversations.</p>
+      <div class="list">
+        <a class="item" href="https://sites.google.com/view/professoradams/home" target="_blank" rel="noopener noreferrer"><span class="t">Professor Adams' Lecture Materials</span><span class="s">Notes, lecture videos and lab videos for my La Salle courses</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.youtube.com/@PhilsPhanTom" target="_blank" rel="noopener noreferrer"><span class="t">Teaching YouTube channel</span><span class="s">Free video lectures and instructional videos</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.youtube.com/@thetalkingassetspodcast3244" target="_blank" rel="noopener noreferrer"><span class="t">The Talking Assets Podcast</span><span class="s">Podcast channel on YouTube</span><span class="go" aria-hidden="true">&#8599;</span></a>
+      </div>
+    </section>
+    <section>
+      <h2>Research &amp; profiles</h2>
+      <p class="intro">Scholarship and professional pages.</p>
+      <div class="list">
+        <a class="item" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2645240" target="_blank" rel="noopener noreferrer"><span class="t">SSRN author page</span><span class="s">Working papers in accounting and auditing</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://scholar.google.com/citations?user=716W3JcAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><span class="t">Google Scholar</span><span class="s">Publications and citations</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.lasalle.edu/people/tom-adams-ph-d-cpa-cgma/" target="_blank" rel="noopener noreferrer"><span class="t">La Salle faculty profile</span><span class="s">Department of Accounting, La Salle University</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.linkedin.com/in/tom-adams-4542555/" target="_blank" rel="noopener noreferrer"><span class="t">LinkedIn</span><span class="s">Professional profile</span><span class="go" aria-hidden="true">&#8599;</span></a>
+      </div>
+    </section>
+    <section>
+      <h2>Photography</h2>
+      <p class="intro">Photos By Tom, Bucks County, PA.</p>
+      <div class="list">
+        <a class="item" href="https://www.photosbytom.org/" target="_blank" rel="noopener noreferrer"><span class="t">PhotosByTom.org</span><span class="s">Galleries and team media days</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.instagram.com/photosbytom_buckscounty/" target="_blank" rel="noopener noreferrer"><span class="t">Instagram</span><span class="s">@photosbytom_buckscounty</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.facebook.com/profile.php?id=61575635936461" target="_blank" rel="noopener noreferrer"><span class="t">Facebook</span><span class="s">Photos By Tom, Bucks County, PA</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.tiktok.com/@photosbytom_" target="_blank" rel="noopener noreferrer"><span class="t">TikTok</span><span class="s">@photosbytom_</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.threads.com/@photosbytom_buckscounty" target="_blank" rel="noopener noreferrer"><span class="t">Threads</span><span class="s">@photosbytom_buckscounty</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <div class="item soon" aria-disabled="true"><span class="t">Photography YouTube channel</span><span class="s">Coming soon</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>Collaborations</h2>
+      <p class="intro">Continuing education and exam prep partners.</p>
+      <div class="list">
+        <a class="item" href="https://alacommunity.org/" target="_blank" rel="noopener noreferrer"><span class="t">Accountant-Lawyer Alliance</span><span class="s">CPE and CLE webinars I teach for ALA</span><span class="go" aria-hidden="true">&#8599;</span></a>
+        <a class="item" href="https://www.accountingcoachesllc.com/" target="_blank" rel="noopener noreferrer"><span class="t">Accounting Coaches</span><span class="s">CFA exam prep, where I am lead instructor</span><span class="go" aria-hidden="true">&#8599;</span></a>
+      </div>
+    </section>
+    <section>
+      <h2>Reading &amp; resources</h2>
+      <p class="intro">Libraries and databases I use.</p>
+      <div class="list">
+        <div class="item soon" aria-disabled="true"><span class="t">BookFusion library</span><span class="s">Coming soon</span></div>
+        <div class="item soon" aria-disabled="true"><span class="t">Business news article database</span><span class="s">Coming soon</span></div>
+      </div>
+    </section>
+
+    <footer>Tom Adams &middot; La Salle University &middot; Photos By Tom</footer>
+  </main>
+</body>
+</html>
