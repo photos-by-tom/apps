@@ -58,6 +58,14 @@ On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After t
 
 The page is a full-screen wrapper around the live Outcome Matrix (Probability Telemetry) app, with the "Open in browser" link behind it as a fallback.
 
+## Speed Savings
+
+https://photos-by-tom.github.io/apps/speed-savings/
+
+On iPhone: open that link in Safari, tap Share, then Add to Home Screen. After that, launch it from the icon, not from Safari.
+
+The page is a full-screen wrapper around the live Speed Savings Calculator (driving speed and time savings), with the "Open in browser" link behind it as a fallback.
+
 ## GitHub Pages
 
 This site is meant to be served from the `main` branch root. If the Pages URL is not live yet, enable Pages in the repo settings: source Deploy from a branch, branch `main`, folder `/ (root)`.
