@@ -69,12 +69,13 @@
     .soon .s { font-style: italic; }
     .apps { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
     .app { padding: .85rem .6rem .8rem; text-align: center; }
-    .app img { display: block; width: 56px; height: 56px; border-radius: 13px; margin: 0 auto .5rem; border: 1px solid var(--line); background: var(--card); }
+    .apps { --gap: .6rem; container-type: inline-size; }
+    .app img { display: block; width: calc((100cqw - var(--gap)) / 2 * 0.75); height: auto; aspect-ratio: 1; border-radius: 18%; margin: 0 auto .5rem; border: 1px solid var(--line); background: var(--card); }
     .app .t { font-size: .88rem; }
     .app .s { font-size: .74rem; }
     .apps-full { grid-template-columns: 1fr; }
     footer { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 1.6rem; }
-    @media (min-width: 420px) { .apps { gap: .7rem; } }
+    @media (min-width: 420px) { .apps { --gap: .7rem; gap: .7rem; } }
   </style>
 </head>
 <body>
@@ -90,7 +91,7 @@
       <h2>Dashboard</h2>
       <p class="intro">What each bot is working on and what needs me.</p>
       <div class="apps apps-full">
-      <a class="app" href="https://script.google.com/macros/s/AKfycbwsejY4iP__1OY9Sc8PpMMikGWsix-IykPYdYz6OsP_S_0IZ7_o5JjPFHnSvxkP01f3fg/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/bot-dashboard-icon-192.svg" alt="" width="56" height="56" loading="lazy"><span class="t">Dashboard</span><span class="s">Bot status, what needs me, and my to-dos (sign in).</span></a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbwsejY4iP__1OY9Sc8PpMMikGWsix-IykPYdYz6OsP_S_0IZ7_o5JjPFHnSvxkP01f3fg/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/bot-dashboard-icon-192.svg" alt="" width="56" height="56" loading="lazy"><span class="t">Dashboard</span></a>
       </div>
     </section>
 
@@ -98,21 +99,21 @@
       <h2>My apps</h2>
       <p class="intro">Small tools I built. Tap one to open it.</p>
       <div class="apps">
-      <a class="app" href="https://photos-by-tom.github.io/apps/acc478-ratio-analysis/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/acc478-ratio-analysis/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">ACC 478 Ratio Analysis</span><span class="s">ACC 478 Accounting Information Systems ratio explorer.</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/crans-kitchen/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/crans-kitchen/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Cran&#x27;s Kitchen</span><span class="s">The family recipe book.</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/dad-jokes/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/dad-jokes/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Dad Jokes</span><span class="s">A dad joke on demand.</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/daily-mass/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/daily-mass/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Daily Mass</span><span class="s">Daily Mass video with the day&#x27;s readings.</span></a>
-      <a class="app" href="https://script.google.com/macros/s/AKfycbyCL1e_YgAFrbv6-I6syhjRyXIOoopLjc4CWfn_Ob6Brts0ujWNaRhPIGXZubASIhleQA/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/drop-board-icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Drop Board</span><span class="s">Pages of link, PDF, audio and video buttons (sign in).</span></a>
-      <a class="app" href="https://script.google.com/macros/s/AKfycbyNPMwIrOxUg1_KYiZlwRmgnnEGZCUrAD2pNcFd5K-bUjaG0IMJmKiKrlAix3MExpMQIQ/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/life-atlas-icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Life Atlas</span><span class="s">A map of every area of life (sign in).</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/outcome-matrix/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/outcome-matrix/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Outcome Matrix</span><span class="s">Probability matrix for two outcomes.</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/power-of-saving/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/power-of-saving/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Power of Saving</span><span class="s">Compound interest savings calculator.</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/ratio-analysis/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/ratio-analysis/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Ratio Analysis</span><span class="s">La Salle BUS 101 financial ratio explorer.</span></a>
-      <a class="app" href="https://script.google.com/macros/s/AKfycbzG-5iHsB09y_ZJuFbZI74owoOVOhNcDMspiRFfuYXzhx8s6m-X0rIz9IZb6uQtPheDyQ/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/severity-gate-icon-192.svg" alt="" width="56" height="56" loading="lazy"><span class="t">Severity Calibration Gate</span><span class="s">Check whether fight-or-flight is skewing your read before you react (sign in).</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/sound-blast/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/sound-blast/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Sound Blast</span><span class="s">A sound board with favorites.</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/speed-savings/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/speed-savings/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Speed Savings</span><span class="s">Minutes saved by driving faster.</span></a>
-      <a class="app" href="https://script.google.com/macros/s/AKfycbwkSmT6FfSrvBlQLatMbMA4MJNbh_CeVnLD-N4t4ICibSaeqAXCTEc_qxPXlAGi30z8/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/student-intro-icon-192.svg" alt="" width="56" height="56" loading="lazy"><span class="t">Student Intro Finder</span><span class="s">Pick LinkedIn contacts to introduce students to employers (sign in).</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/tvm-factor/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/tvm-factor-icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">TVM Factor Calculator</span><span class="s">Time value of money discount factor calculator.</span></a>
-      <a class="app" href="https://photos-by-tom.github.io/apps/youth-sports/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/youth-sports/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Youth Sports</span><span class="s">Photo opportunities for youth sports.</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/acc478-ratio-analysis/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/acc478-ratio-analysis/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">ACC 478 Ratio Analysis</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/crans-kitchen/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/crans-kitchen/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Cran&#x27;s Kitchen</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/dad-jokes/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/dad-jokes/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Dad Jokes</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/daily-mass/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/daily-mass/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Daily Mass</span></a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbyCL1e_YgAFrbv6-I6syhjRyXIOoopLjc4CWfn_Ob6Brts0ujWNaRhPIGXZubASIhleQA/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/drop-board-icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Drop Board</span></a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbyNPMwIrOxUg1_KYiZlwRmgnnEGZCUrAD2pNcFd5K-bUjaG0IMJmKiKrlAix3MExpMQIQ/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/life-atlas-icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Life Atlas</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/outcome-matrix/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/outcome-matrix/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Outcome Matrix</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/power-of-saving/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/power-of-saving/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Power of Saving</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/ratio-analysis/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/ratio-analysis/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Ratio Analysis</span></a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbzG-5iHsB09y_ZJuFbZI74owoOVOhNcDMspiRFfuYXzhx8s6m-X0rIz9IZb6uQtPheDyQ/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/severity-gate-icon-192.svg" alt="" width="56" height="56" loading="lazy"><span class="t">Severity Calibration Gate</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/sound-blast/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/sound-blast/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Sound Blast</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/speed-savings/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/speed-savings/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Speed Savings</span></a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbwkSmT6FfSrvBlQLatMbMA4MJNbh_CeVnLD-N4t4ICibSaeqAXCTEc_qxPXlAGi30z8/exec" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/student-intro-icon-192.svg" alt="" width="56" height="56" loading="lazy"><span class="t">Student Intro Finder</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/tvm-factor/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/hub/tvm-factor-icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">TVM Factor Calculator</span></a>
+      <a class="app" href="https://photos-by-tom.github.io/apps/youth-sports/" target="_blank" rel="noopener noreferrer"><img src="https://photos-by-tom.github.io/apps/youth-sports/icon-192.png" alt="" width="56" height="56" loading="lazy"><span class="t">Youth Sports</span></a>
       </div>
     </section>
 
