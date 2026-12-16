@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Daily News">
+  <meta name="theme-color" content="#F4F0E6">
+  <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" href="apple-touch-icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Daily News</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #F4F0E6;
+    }
+    iframe {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      right: env(safe-area-inset-right, 0px);
+      bottom: env(safe-area-inset-bottom, 0px);
+      left: env(safe-area-inset-left, 0px);
+      width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+      height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      border: 0;
+      background: #F4F0E6;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbwyUi-p_syjur4ChTuD8hvBKLMhWjJFYS6Wj0l-xuWabASMJWOZrzpdeE-gqyZglxYa/exec"
+    allow="clipboard-write"
+    title="Daily News"></iframe>
+</body>
+</html>
