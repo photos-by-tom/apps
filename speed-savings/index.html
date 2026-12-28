@@ -13,59 +13,996 @@
   <link rel="manifest" href="manifest.json">
   <title>Speed Savings</title>
   <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      background: #F8F4EA;
-      color: #3D3A26;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-main: #202124;
+      --text-muted: #5f6368;
+      --border-color: #dadce0;
+      --success: #137333;
+      --success-bg: #e6f4ea;
+      --danger: #c5221f;
+      --danger-bg: #fce8e6;
+      --warn: #8a5a00;
+      --warn-bg: #fef7e0;
     }
-    .fallback {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 10px 0 4px 0;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(60,64,67,0.06);
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .chip-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 4px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: #e8f0fe;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 12px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .input-row input:focus {
+      border-color: var(--primary);
+    }
+
+    .input-row span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .slider-group {
+      margin-top: 14px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .slider-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .slider-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #e0e0e0;
+      outline: none;
+      -webkit-appearance: none;
+      margin: 8px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .result-banner {
+      text-align: center;
+      padding: 20px 16px;
+      background: #e8f0fe;
+      border: 1.5px solid #d2e3fc;
+      border-radius: 16px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .result-heading {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary-dark);
+    }
+
+    .result-number {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 4px 0 8px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .result-number.prompt {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 10px 0 12px 0;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: space-around;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      padding-top: 12px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .result-stats strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .comparison-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comparison-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg-color);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .comparison-speed {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .comparison-pill {
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .pill-green {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* GPS */
+    .gps-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .gps-head .section-title { margin-bottom: 0; }
+
+    .status-pill {
+      display: inline-block;
+      max-width: 62%;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f1f3f4;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .status-pill.live { background: var(--success-bg); color: var(--success); }
+    .status-pill.wait { background: #e8f0fe; color: var(--primary-dark); }
+    .status-pill.held { background: var(--warn-bg); color: var(--warn); }
+    .status-pill.error { background: var(--danger-bg); color: var(--danger); }
+
+    .gps-toggle {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gps-toggle.on {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #f0b4b2;
+    }
+
+    .gps-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .gps-error {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .live-speed {
+      display: flex;
+      align-items: baseline;
       justify-content: center;
-      gap: 14px;
-      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      gap: 6px;
+      margin: 6px 0 12px 0;
+    }
+
+    .live-speed .num {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--text-main);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-speed .unit {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .live-caption {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hold-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hold-btn.on {
+      background: var(--warn-bg);
+      border-color: #f0d58a;
+      color: var(--warn);
+    }
+
+    .hypo-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 16px 0 8px 0;
+    }
+
+    .offset-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .offset-btn {
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .offset-btn.active {
+      background: #e8f0fe;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .safety {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
       text-align: center;
     }
-    .fallback img { width: 96px; height: 96px; border-radius: 22px; }
-    .fallback a {
-      border: 1px solid #E6DCBD;
-      border-radius: 999px;
-      padding: 12px 22px;
-      background: #FFFCF3;
-      color: #2E4A66;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    iframe {
-      position: fixed;
-      z-index: 1;
-      top: env(safe-area-inset-top, 0px);
-      right: env(safe-area-inset-right, 0px);
-      bottom: env(safe-area-inset-bottom, 0px);
-      left: env(safe-area-inset-left, 0px);
-      width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-      height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-      border: 0;
-      /* Transparent so the fallback link behind shows if the app doesn't paint. */
-      background: transparent;
-    }
+
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="fallback">
-    <img src="icon-192.png" alt="">
-    <p>Loading Speed Savings&hellip;</p>
-    <a href="https://script.google.com/macros/s/AKfycbzbRC4u7Mz86LKz0Y5l1ETiMKjinaAsknnur__L9F6DQx0NayOTX0zdPdtlTPmeJ4oZ/exec" target="_blank" rel="noopener">Open in browser</a>
+
+  <div class="app-shell">
+    <header>
+      <h1>Speed Savings Calculator</h1>
+      <p>Calculate minutes saved by increasing trip speed</p>
+    </header>
+
+    <div class="card" id="gpsCard">
+      <div class="gps-head">
+        <div class="section-title"><span>Live GPS Speed</span></div>
+        <span class="status-pill" id="gpsStatus" role="status" aria-live="polite">GPS off</span>
+      </div>
+      <button type="button" class="gps-toggle" id="gpsToggle" aria-pressed="false">Use GPS Speed</button>
+
+      <div id="gpsPanel" hidden>
+        <div class="live-speed">
+          <span class="num" id="gpsSpeedNum">&ndash;</span>
+          <span class="unit">mph</span>
+        </div>
+        <div class="live-caption" id="gpsCaption">Waiting for GPS&hellip;</div>
+        <button type="button" class="hold-btn" id="holdBtn" aria-pressed="false">Hold Speed</button>
+
+        <div class="hypo-label">Hypothetical speed</div>
+        <div class="offset-grid" id="offsetGrid">
+          <button type="button" class="offset-btn" data-offset="-10">&minus;10</button>
+          <button type="button" class="offset-btn" data-offset="-5">&minus;5</button>
+          <button type="button" class="offset-btn" data-offset="5">+5</button>
+          <button type="button" class="offset-btn" data-offset="10">+10</button>
+          <button type="button" class="offset-btn" data-offset="15">+15</button>
+        </div>
+        <div class="input-row">
+          <input type="number" id="hypoInput" value="70" min="1" max="150" step="1" inputmode="decimal" aria-label="Hypothetical speed in mph">
+          <span>mph</span>
+        </div>
+        <div class="safety">For passengers, or set up before driving. Pull over before adjusting.</div>
+      </div>
+
+      <div class="gps-error" id="gpsError" hidden></div>
+      <div class="gps-note" id="gpsNote">Uses your phone's GPS to read your current speed. Your browser will ask for location permission.</div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>Trip Distance</span>
+      </div>
+
+      <div class="chip-container">
+        <button type="button" class="chip" onclick="setDistance(15)">15 mi</button>
+        <button type="button" class="chip active" id="chip-30" onclick="setDistance(30)">30 mi</button>
+        <button type="button" class="chip" onclick="setDistance(60)">60 mi</button>
+        <button type="button" class="chip" onclick="setDistance(100)">100 mi</button>
+      </div>
+
+      <div class="input-row">
+        <input type="number" id="distanceInput" value="30" min="1" max="1000" step="any" oninput="onCustomDistance()">
+        <span>Miles</span>
+      </div>
+    </div>
+
+    <div class="card" id="manualCard">
+      <div class="section-title">
+        <span>Speed Comparison</span>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span class="slider-label">Initial Speed (Old)</span>
+          <span class="slider-value" id="oldSpeedDisplay">55 mph</span>
+        </div>
+        <input type="range" id="oldSpeed" min="20" max="95" step="5" value="55" oninput="calculate()">
+      </div>
+
+      <div class="slider-group" style="margin-top: 18px;">
+        <div class="slider-header">
+          <span class="slider-label">Adjusted Speed (New)</span>
+          <span class="slider-value" id="newSpeedDisplay">70 mph</span>
+        </div>
+        <input type="range" id="newSpeed" min="25" max="100" step="5" value="70" oninput="calculate()">
+      </div>
+    </div>
+
+    <div class="result-banner" id="banner">
+      <div class="result-heading" id="bannerLabel">Estimated Time Saved</div>
+      <div class="result-number" id="bannerValue">+0m 0s</div>
+      <div class="result-stats">
+        <div>
+          At <span id="statOldSpeed">55</span> mph
+          <strong id="statOldTime">0m 0s</strong>
+        </div>
+        <div>
+          At <span id="statNewSpeed">70</span> mph
+          <strong id="statNewTime">0m 0s</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span id="quickLookTitle">Speed increases from 55 mph:</span>
+      </div>
+      <div class="comparison-list" id="incrementsList"></div>
+    </div>
   </div>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbzbRC4u7Mz86LKz0Y5l1ETiMKjinaAsknnur__L9F6DQx0NayOTX0zdPdtlTPmeJ4oZ/exec"
-    allow="clipboard-write"
-    title="Speed Savings"></iframe>
+
+  <script>
+    let activeDistance = 30;
+
+    function setDistance(val) {
+      activeDistance = val;
+      document.getElementById('distanceInput').value = val;
+
+      document.querySelectorAll('.chip').forEach(btn => btn.classList.remove('active'));
+      const found = Array.from(document.querySelectorAll('.chip')).find(b => b.textContent.includes(val + ' mi'));
+      if (found) found.classList.add('active');
+
+      calculate();
+    }
+
+    function onCustomDistance() {
+      const val = parseFloat(document.getElementById('distanceInput').value);
+      if (!isNaN(val) && val > 0) {
+        activeDistance = val;
+        document.querySelectorAll('.chip').forEach(btn => btn.classList.remove('active'));
+        calculate();
+      }
+    }
+
+    function formatDuration(minutesDecimal) {
+      const absVal = Math.abs(minutesDecimal);
+      const m = Math.floor(absVal);
+      const s = Math.round((absVal - m) * 60);
+
+      if (m === 0) return `${s}s`;
+      if (s === 0) return `${m}m`;
+      return `${m}m ${s}s`;
+    }
+
+    // ---------- GPS math (pure helpers, exposed for unit tests) ----------
+    const MPS_TO_MPH = 2.23694;
+    const STATIONARY_MPH = 1.5;
+    const MAX_ACCURACY_M = 80;
+    const MAX_REALISTIC_MPH = 140;
+    const SMOOTH_ALPHA = 0.4;
+    const SMOOTH_WINDOW = 5;
+
+    function mpsToMph(mps) { return mps * MPS_TO_MPH; }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    // Returns mph from consecutive fixes, or null if the pair is unusable/noisy.
+    function speedFromFixes(prev, cur) {
+      if (!prev || !cur) return null;
+      const dt = (cur.t - prev.t) / 1000;
+      if (!(dt > 0) || dt > 30) return null;
+      if (cur.accuracy != null && cur.accuracy > MAX_ACCURACY_M) return null;
+      const meters = haversineMeters(prev.lat, prev.lon, cur.lat, cur.lon);
+      const mph = mpsToMph(meters / dt);
+      if (!isFinite(mph) || mph > MAX_REALISTIC_MPH) return null;
+      // Ignore tiny jitter: movement smaller than the fix accuracy while nearly still.
+      if (cur.accuracy != null && meters < cur.accuracy * 0.5 && mph < 5) return 0;
+      return mph;
+    }
+
+    function createSmoother() {
+      let ema = null;
+      const window = [];
+      return {
+        reset() { ema = null; window.length = 0; },
+        push(mph) {
+          if (mph == null || !isFinite(mph) || mph < 0) return ema;
+          ema = ema == null ? mph : SMOOTH_ALPHA * mph + (1 - SMOOTH_ALPHA) * ema;
+          window.push(ema);
+          if (window.length > SMOOTH_WINDOW) window.shift();
+          return this.value();
+        },
+        value() {
+          if (!window.length) return null;
+          const avg = window.reduce((a, b) => a + b, 0) / window.length;
+          return avg < STATIONARY_MPH ? 0 : avg;
+        }
+      };
+    }
+
+    function savingsMinutes(distanceMi, baseMph, hypoMph) {
+      if (!(distanceMi > 0) || !(baseMph > 0) || !(hypoMph > 0)) return null;
+      return (distanceMi / baseMph) * 60 - (distanceMi / hypoMph) * 60;
+    }
+
+    function metersToFeet(m) { return m * 3.28084; }
+
+    // ---------- GPS state ----------
+    const gps = {
+      on: false,
+      watchId: null,
+      status: 'off',      // off | waiting | live | stationary | held | error
+      smoothed: null,     // smoothed mph
+      accuracy: null,
+      held: null,         // held mph or null
+      prevFix: null,
+      hypo: 70,
+      offset: null,       // selected relative offset, or null for direct input
+      error: ''
+    };
+    const smoother = createSmoother();
+
+    function baselineMph() {
+      if (gps.held != null) return gps.held;
+      if (gps.smoothed == null) return null;
+      return gps.smoothed;
+    }
+
+    function setStatus(text, kind) {
+      const el = document.getElementById('gpsStatus');
+      el.textContent = text;
+      el.className = 'status-pill' + (kind ? ' ' + kind : '');
+    }
+
+    function accuracyText() {
+      if (gps.accuracy == null || !isFinite(gps.accuracy)) return '';
+      return ' \u00b7 \u00b1' + Math.round(metersToFeet(gps.accuracy)) + ' ft';
+    }
+
+    function renderGps() {
+      const panel = document.getElementById('gpsPanel');
+      const toggle = document.getElementById('gpsToggle');
+      const manual = document.getElementById('manualCard');
+      const err = document.getElementById('gpsError');
+      const note = document.getElementById('gpsNote');
+
+      toggle.textContent = gps.on ? 'Stop GPS' : 'Use GPS Speed';
+      toggle.classList.toggle('on', gps.on);
+      toggle.setAttribute('aria-pressed', gps.on ? 'true' : 'false');
+      panel.hidden = !gps.on;
+      manual.hidden = gps.on;
+      note.hidden = gps.on;
+
+      if (gps.error) { err.hidden = false; err.textContent = gps.error; } else { err.hidden = true; err.textContent = ''; }
+
+      if (!gps.on) {
+        setStatus(gps.error ? 'GPS off' : 'GPS off', gps.error ? 'error' : '');
+        return;
+      }
+
+      const num = document.getElementById('gpsSpeedNum');
+      const caption = document.getElementById('gpsCaption');
+      const holdBtn = document.getElementById('holdBtn');
+      const base = baselineMph();
+
+      if (gps.held != null) {
+        num.textContent = String(Math.round(gps.held));
+        caption.textContent = 'Held at ' + Math.round(gps.held) + ' mph' + (gps.smoothed != null ? ' \u00b7 live ' + Math.round(gps.smoothed) + ' mph' : '');
+        setStatus('Held \u00b7 ' + Math.round(gps.held) + ' mph', 'held');
+        holdBtn.textContent = 'Release Hold';
+        holdBtn.classList.add('on');
+        holdBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        holdBtn.textContent = 'Hold Speed';
+        holdBtn.classList.remove('on');
+        holdBtn.setAttribute('aria-pressed', 'false');
+        if (gps.smoothed == null) {
+          num.textContent = '\u2013';
+          caption.textContent = gps.status === 'error' ? 'No GPS signal yet' : 'Waiting for GPS\u2026';
+          setStatus(gps.status === 'error' ? 'GPS signal lost' : 'Waiting for GPS\u2026', gps.status === 'error' ? 'error' : 'wait');
+        } else if (gps.smoothed === 0) {
+          num.textContent = '0';
+          caption.textContent = 'Stationary' + accuracyText();
+          setStatus('Stationary', '');
+        } else {
+          num.textContent = String(Math.round(gps.smoothed));
+          caption.textContent = 'Current GPS speed';
+          setStatus('GPS live' + accuracyText(), 'live');
+        }
+      }
+      holdBtn.disabled = base == null;
+
+      document.querySelectorAll('.offset-btn').forEach(b => {
+        b.classList.toggle('active', gps.offset != null && Number(b.dataset.offset) === gps.offset);
+      });
+    }
+
+    function applyOffset() {
+      const base = baselineMph();
+      if (gps.offset == null || base == null || base <= 0) return;
+      const target = Math.max(1, Math.round(base) + gps.offset);
+      gps.hypo = target;
+      document.getElementById('hypoInput').value = String(target);
+    }
+
+    function onGeoSuccess(pos) {
+      if (!gps.on) return;
+      const c = pos.coords || {};
+      const t = pos.timestamp || Date.now();
+      gps.accuracy = (typeof c.accuracy === 'number' && isFinite(c.accuracy)) ? c.accuracy : null;
+      const fix = { lat: c.latitude, lon: c.longitude, t: t, accuracy: gps.accuracy };
+      let mph = null;
+
+      if (typeof c.speed === 'number' && isFinite(c.speed) && c.speed >= 0) {
+        if (!(gps.accuracy != null && gps.accuracy > MAX_ACCURACY_M)) mph = mpsToMph(c.speed);
+      } else {
+        mph = speedFromFixes(gps.prevFix, fix);
+      }
+      if (gps.accuracy == null || gps.accuracy <= MAX_ACCURACY_M) gps.prevFix = fix;
+
+      if (mph != null) {
+        gps.error = '';
+        if (mph < STATIONARY_MPH) mph = 0;
+        gps.smoothed = smoother.push(mph);
+        if (gps.status !== 'held') gps.status = gps.smoothed === 0 ? 'stationary' : 'live';
+      } else if (gps.smoothed == null) {
+        gps.status = 'waiting';
+      }
+      applyOffset();
+      renderGps();
+      calculate();
+    }
+
+    function onGeoError(e) {
+      if (!gps.on) return;
+      const code = e && e.code;
+      if (code === 1) {
+        stopGps('Location permission denied. Allow location access for this site to use GPS speed. Manual calculator is still available.');
+        return;
+      }
+      // Unavailable or timeout: keep watching, show a clear message.
+      gps.status = 'error';
+      gps.error = code === 3 ? 'GPS timed out waiting for a signal. Still trying\u2026' : 'GPS position unavailable. Still trying\u2026';
+      renderGps();
+      calculate();
+    }
+
+    function startGps() {
+      gps.error = '';
+      if (!navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
+        gps.error = 'GPS is not available in this browser. Manual calculator is still available.';
+        renderGps();
+        return;
+      }
+      gps.on = true;
+      gps.status = 'waiting';
+      gps.smoothed = null;
+      gps.accuracy = null;
+      gps.held = null;
+      gps.prevFix = null;
+      smoother.reset();
+      gps.offset = null;
+      const manualNew = parseFloat(document.getElementById('newSpeed').value);
+      gps.hypo = isNaN(manualNew) ? 70 : manualNew;
+      document.getElementById('hypoInput').value = String(gps.hypo);
+      renderGps();
+      calculate();
+      try {
+        gps.watchId = navigator.geolocation.watchPosition(onGeoSuccess, onGeoError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
+      } catch (err) {
+        stopGps('GPS could not be started. Manual calculator is still available.');
+      }
+    }
+
+    function stopGps(message) {
+      if (gps.watchId != null && navigator.geolocation && navigator.geolocation.clearWatch) {
+        try { navigator.geolocation.clearWatch(gps.watchId); } catch (e) {}
+      }
+      gps.watchId = null;
+      gps.on = false;
+      gps.status = 'off';
+      gps.held = null;
+      gps.smoothed = null;
+      gps.prevFix = null;
+      gps.offset = null;
+      smoother.reset();
+      gps.error = message || '';
+      renderGps();
+      calculate();
+    }
+
+    function toggleHold() {
+      if (!gps.on) return;
+      if (gps.held != null) {
+        gps.held = null;
+      } else {
+        if (gps.smoothed == null) return;
+        gps.held = gps.smoothed;
+      }
+      applyOffset();
+      renderGps();
+      calculate();
+    }
+
+    document.getElementById('gpsToggle').addEventListener('click', () => { if (gps.on) stopGps(); else startGps(); });
+    document.getElementById('holdBtn').addEventListener('click', toggleHold);
+    document.getElementById('offsetGrid').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.offset-btn');
+      if (!btn) return;
+      gps.offset = Number(btn.dataset.offset);
+      const base = baselineMph();
+      if (base != null && base > 0) {
+        applyOffset();
+      }
+      renderGps();
+      calculate();
+    });
+    document.getElementById('hypoInput').addEventListener('input', () => {
+      const v = parseFloat(document.getElementById('hypoInput').value);
+      gps.offset = null;
+      if (!isNaN(v) && v > 0) gps.hypo = v;
+      else gps.hypo = null;
+      renderGps();
+      calculate();
+    });
+
+    // ---------- Results ----------
+    function paintBanner(kind, label, value, prompt) {
+      const banner = document.getElementById('banner');
+      const bannerLabel = document.getElementById('bannerLabel');
+      const bannerValue = document.getElementById('bannerValue');
+      const styles = {
+        saved: ['#e6f4ea', '#ceead6', '#137333'],
+        lost: ['#fce8e6', '#fad2cf', '#c5221f'],
+        same: ['#f1f3f4', '#dadce0', '#5f6368'],
+        info: ['#e8f0fe', '#d2e3fc', '#1557b0']
+      }[kind];
+      banner.style.background = styles[0];
+      banner.style.borderColor = styles[1];
+      bannerLabel.textContent = label;
+      bannerLabel.style.color = styles[2];
+      bannerValue.textContent = value;
+      bannerValue.style.color = styles[2];
+      bannerValue.classList.toggle('prompt', !!prompt);
+    }
+
+    function renderQuickLook(baseSpeed, baseMinutes) {
+      document.getElementById('quickLookTitle').textContent = `Speed increases from ${fmtSpeed(baseSpeed)} mph:`;
+      const listContainer = document.getElementById('incrementsList');
+      listContainer.innerHTML = '';
+      if (!(baseSpeed > 0)) {
+        const row = document.createElement('div');
+        row.className = 'comparison-row';
+        row.innerHTML = '<span class="comparison-speed">Start moving to see savings</span>';
+        listContainer.appendChild(row);
+        return;
+      }
+      const steps = [5, 10, 15, 20, 25];
+      steps.forEach(step => {
+        const targetSpeed = baseSpeed + step;
+        if (targetSpeed <= 100) {
+          const targetMin = (activeDistance / targetSpeed) * 60;
+          const saved = baseMinutes - targetMin;
+          const row = document.createElement('div');
+          row.className = 'comparison-row';
+          row.innerHTML = `
+            <span class="comparison-speed">+${step} mph (${fmtSpeed(targetSpeed)} mph)</span>
+            <span class="comparison-pill pill-green">+${formatDuration(saved)}</span>
+          `;
+          listContainer.appendChild(row);
+        }
+      });
+    }
+
+    function fmtSpeed(v) {
+      const r = Math.round(v * 10) / 10;
+      return Number.isInteger(r) ? String(r) : r.toFixed(1);
+    }
+
+    function calculateGps() {
+      const base = baselineMph();
+      const hypo = gps.hypo;
+      document.getElementById('statOldSpeed').textContent = base == null ? '\u2013' : fmtSpeed(Math.round(base));
+      document.getElementById('statNewSpeed').textContent = hypo == null ? '\u2013' : fmtSpeed(hypo);
+
+      if (base == null) {
+        paintBanner('info', 'Hypothetical Time Savings', gps.status === 'error' ? 'Waiting for a GPS signal' : 'Waiting for GPS\u2026', true);
+        document.getElementById('statOldTime').textContent = '\u2013';
+        document.getElementById('statNewTime').textContent = '\u2013';
+        renderQuickLook(0, 0);
+        return;
+      }
+      const baseRounded = Math.round(base);
+      if (!(baseRounded > 0)) {
+        paintBanner('info', 'Hypothetical Time Savings', 'Start moving to calculate savings from GPS', true);
+        document.getElementById('statOldTime').textContent = '\u2013';
+        document.getElementById('statNewTime').textContent = hypo > 0 ? formatDuration((activeDistance / hypo) * 60) : '\u2013';
+        renderQuickLook(0, 0);
+        return;
+      }
+      if (!(hypo > 0)) {
+        paintBanner('info', 'Hypothetical Time Savings', 'Enter a hypothetical speed', true);
+        document.getElementById('statOldTime').textContent = formatDuration((activeDistance / baseRounded) * 60);
+        document.getElementById('statNewTime').textContent = '\u2013';
+        renderQuickLook(baseRounded, (activeDistance / baseRounded) * 60);
+        return;
+      }
+
+      const oldMinutes = (activeDistance / baseRounded) * 60;
+      const newMinutes = (activeDistance / hypo) * 60;
+      const diffMinutes = oldMinutes - newMinutes;
+
+      if (diffMinutes > 0.001) {
+        paintBanner('saved', 'Time Saved vs GPS Speed', '+' + formatDuration(diffMinutes));
+      } else if (diffMinutes < -0.001) {
+        paintBanner('lost', 'Time Added vs GPS Speed', '\u2212' + formatDuration(Math.abs(diffMinutes)));
+      } else {
+        paintBanner('same', 'No Difference', '0m 0s');
+      }
+      document.getElementById('statOldTime').textContent = formatDuration(oldMinutes);
+      document.getElementById('statNewTime').textContent = formatDuration(newMinutes);
+      renderQuickLook(baseRounded, oldMinutes);
+    }
+
+    function calculate() {
+      if (gps.on) { calculateGps(); return; }
+
+      const oldSpeed = parseFloat(document.getElementById('oldSpeed').value);
+      const newSpeed = parseFloat(document.getElementById('newSpeed').value);
+
+      document.getElementById('oldSpeedDisplay').textContent = `${oldSpeed} mph`;
+      document.getElementById('newSpeedDisplay').textContent = `${newSpeed} mph`;
+      document.getElementById('statOldSpeed').textContent = oldSpeed;
+      document.getElementById('statNewSpeed').textContent = newSpeed;
+
+      const oldMinutes = (activeDistance / oldSpeed) * 60;
+      const newMinutes = (activeDistance / newSpeed) * 60;
+      const diffMinutes = oldMinutes - newMinutes;
+
+      const bannerValue = document.getElementById('bannerValue');
+      bannerValue.classList.remove('prompt');
+
+      if (diffMinutes > 0.001) {
+        paintBanner('saved', 'Time Saved', `+${formatDuration(diffMinutes)}`);
+      } else if (diffMinutes < -0.001) {
+        paintBanner('lost', 'Time Lost', `\u2212${formatDuration(Math.abs(diffMinutes))}`);
+      } else {
+        paintBanner('same', 'No Difference', '0m 0s');
+      }
+
+      document.getElementById('statOldTime').textContent = formatDuration(oldMinutes);
+      document.getElementById('statNewTime').textContent = formatDuration(newMinutes);
+
+      document.getElementById('quickLookTitle').textContent = `Speed increases from ${oldSpeed} mph:`;
+      const listContainer = document.getElementById('incrementsList');
+      listContainer.innerHTML = '';
+
+      const steps = [5, 10, 15, 20, 25];
+      steps.forEach(step => {
+        const targetSpeed = oldSpeed + step;
+        if (targetSpeed <= 100) {
+          const targetMin = (activeDistance / targetSpeed) * 60;
+          const saved = oldMinutes - targetMin;
+
+          const row = document.createElement('div');
+          row.className = 'comparison-row';
+          row.innerHTML = `
+            <span class="comparison-speed">+${step} mph (${targetSpeed} mph)</span>
+            <span class="comparison-pill pill-green">+${formatDuration(saved)}</span>
+          `;
+          listContainer.appendChild(row);
+        }
+      });
+    }
+
+    window.SpeedSavings = {
+      formatDuration, mpsToMph, haversineMeters, speedFromFixes, createSmoother, savingsMinutes, metersToFeet,
+      state: gps
+    };
+
+    renderGps();
+    calculate();
+  </script>
 </body>
 </html>
