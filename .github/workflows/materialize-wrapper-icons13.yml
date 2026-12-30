@@ -1,0 +1,31 @@
+name: Materialize wrapper icons 13
+on:
+  push:
+    branches: [main]
+    paths:
+      - "icon-b64-13/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: materialize-wrapper-icons-13
+  cancel-in-progress: false
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode Photos By Tom Financials icon and remove helper files
+        run: |
+          set -euo pipefail
+          base64 -d icon-b64-13/photos-by-tom-financials-icon-192.png.b64 > hub/photos-by-tom-financials-icon-192.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hub/photos-by-tom-financials-icon-192.png
+          git rm -r -f icon-b64-13
+          git commit -m "Add decoded Photos By Tom Financials hub icon"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
