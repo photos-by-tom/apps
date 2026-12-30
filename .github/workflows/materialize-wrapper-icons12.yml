@@ -1,0 +1,36 @@
+name: Materialize wrapper icons 12
+on:
+  push:
+    branches: [main]
+    paths:
+      - "icon-b64-12/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: materialize-wrapper-icons-12
+  cancel-in-progress: false
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode Rabbit Hole icons and remove helper files
+        run: |
+          set -euo pipefail
+          if [ ! -f icon-b64-12/READY ]; then echo "icon-b64-12/READY not present yet; waiting for all helper files"; exit 0; fi
+          mkdir -p rabbit-hole
+          for f in icon-b64-12/rabbit-hole/*.png.b64; do
+            base64 -d "$f" > "rabbit-hole/$(basename "${f%.b64}")"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rabbit-hole/*.png
+          git rm -r -f icon-b64-12
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add decoded Rabbit Hole wrapper icons"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
